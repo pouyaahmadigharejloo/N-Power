@@ -24,3 +24,17 @@ print(df_can.columns)
 
 # get the list of indexs use the .index instance variables
 print(df_can.index)
+
+print(type(df_can.columns))
+print(type(df_can.index))
+
+
+# To get the index and columns as lists, we can use the tolist() method.
+df_can.columns.tolist()
+
+# size of dataframe (rows, columns)
+print(df_can.shape)
+
+# in pandas axis=0 represents rows (default) and axis=1 represents columns.
+df_can.drop(['AREA','REG','DEV','Type','Coverage'], axis=1, inplace=True)
+df_can.head(2)
