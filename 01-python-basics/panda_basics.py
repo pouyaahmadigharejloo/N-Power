@@ -1,4 +1,26 @@
-print('test')
-print('test2')
-print('test3')
-print('test4')
+import numpy as np
+import pandas as pd
+print('panda and numpy import successful')
+
+# download and import DB from Excel sheet with read_excel() function
+df_can = pd.read_excel('https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-DV0101EN-SkillsNetwork/Data%20Files/Canada.xlsx',
+                    sheet_name='Canada by Citizenship',
+                    skiprows=range(20),
+                    skipfooter=2)
+
+print('Data downloaded and read into a dataframe!')
+
+print(df_can.head())
+# tip: You can specify the number of rows you'd like to see as follows: df_can.head(10) 
+
+# We can also view the bottom 5 rows of the dataset using the tail() function.
+print(df_can.tail())
+
+# analyzing a dataset using the info() method.
+print(df_can.info(verbose=False))
+
+# To get the list of column headers we can call upon the data frame's `columns` instance variable.
+print(df_can.columns)
+
+# get the list of indexs use the .index instance variables
+print(df_can.index)
