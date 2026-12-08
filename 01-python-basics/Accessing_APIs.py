@@ -51,5 +51,5 @@ print("Content Type: ", r2.headers['Content-Type'])
 path=os.path.join(os.getcwd(),'image.png')
 # You save the file, in order to access the body of the response we use the attribute content then save it using the open function and write method:
 with open(path,'wb') as f:
-    f.write(r.content)
+    f.write(r2.content)
     Image.open(path)
