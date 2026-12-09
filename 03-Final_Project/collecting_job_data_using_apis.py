@@ -57,3 +57,34 @@ for row, technology in enumerate(technologies, start=2):
 workbook.save("job-postings.xlsx")
 
 print("Excel file created successfully!")
+
+
+# List of locations
+locations = [
+    "Los Angeles",
+    "New York",
+    "San Francisco",
+    "Washington DC",
+    "Seattle",
+    "Austin",
+    "Detroit"
+]
+
+# Create a new worksheet
+sheet2 = workbook.create_sheet("Locations")
+
+# Add headers
+sheet2["A1"] = "Location"
+sheet2["B1"] = "Number of Job Postings"
+
+# Count jobs for each location
+for row, location in enumerate(locations, start=2):
+    location_name, number = get_number_of_jobs_L(location)
+
+    sheet2.cell(row=row, column=1, value=location_name)
+    sheet2.cell(row=row, column=2, value=number)
+
+# Save Excel file
+workbook.save("job-postings.xlsx")
+
+print("Location results saved successfully!")
