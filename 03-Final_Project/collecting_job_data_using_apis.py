@@ -15,4 +15,16 @@ def get_number_of_jobs_T(technology):
             number_of_jobs += 1
     return technology, number_of_jobs
 
-get_number_of_jobs_T("Python")
+print(get_number_of_jobs_T("Python"))
+
+
+def get_number_of_jobs_L(location):
+    number_of_jobs = 0
+
+    for job in data:
+        if location.lower() == job["Location"].lower():
+            number_of_jobs += 1
+
+    return location, number_of_jobs
+
+print(get_number_of_jobs_L("Los Angeles"))
