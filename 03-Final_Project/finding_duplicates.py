@@ -75,3 +75,62 @@ records that may contain different answers.
 """)
 
 print("\nLab 6 completed.")
+
+
+
+
+# Lab 7: Handling Missing Values and Normalization
+
+# Task 1: Fill missing Employment values using the most frequent value
+
+most_frequent_employment = df_cleaned["Employment"].mode()[0]
+
+df_cleaned["Employment"] = df_cleaned["Employment"].fillna(
+    most_frequent_employment
+)
+
+print("\nMissing Employment values after imputation:")
+print(df_cleaned["Employment"].isnull().sum())
+
+
+# Task 2: Handle missing ConvertedCompYearly values
+
+df_cleaned["ConvertedCompYearly"] = pd.to_numeric(
+    df_cleaned["ConvertedCompYearly"], errors="coerce"
+)
+
+median_compensation = df_cleaned["ConvertedCompYearly"].median()
+
+df_cleaned["ConvertedCompYearly"] = df_cleaned[
+    "ConvertedCompYearly"
+].fillna(median_compensation)
+
+print("\nMissing ConvertedCompYearly values after imputation:")
+print(df_cleaned["ConvertedCompYearly"].isnull().sum())
+
+
+# Task 3: Normalize ConvertedCompYearly using Min-Max normalization
+
+minimum = df_cleaned["ConvertedCompYearly"].min()
+maximum = df_cleaned["ConvertedCompYearly"].max()
+
+df_cleaned["ConvertedCompYearly_Normalized"] = (
+    (df_cleaned["ConvertedCompYearly"] - minimum) / (maximum - minimum)
+)
+
+print("\nNormalized compensation:")
+print(
+    df_cleaned[
+        ["ConvertedCompYearly", "ConvertedCompYearly_Normalized"]
+    ].head()
+)
+
+
+# Task 4: Save the cleaned dataset
+
+df_cleaned.to_csv("survey_data_cleaned.csv", index=False)
+
+print("\nCleaned dataset saved successfully.")
+print("Final dataset shape:", df_cleaned.shape)
+
+print("\nLab 7 completed.")
